@@ -163,7 +163,7 @@ class MockRadiusClient {
 
   // Demo cohort series with a believable shape: a summer intake spike, a
   // post-holiday dip, and tenure drifting up as the centers mature.
-  mockCohorts(center, todayIso, months = 24) {
+  mockCohorts(center, todayIso, months = 24, allCenters = null) {
     const { cohortSeries } = require('./cohorts');
     const scope = center ? [center] : CENTERS.map((c) => ({ id: c.CenterId, name: c.CenterName }));
     const today = todayIso || new Date().toISOString().slice(0, 10);
@@ -197,7 +197,10 @@ class MockRadiusClient {
         }
       }
     }
-    return cohortSeries(records, { center: null, todayIso: today, months });
+    const { perCenterMonth } = require('./cohorts');
+    const out = cohortSeries(records, { center: null, todayIso: today, months });
+    out.byCenter = perCenterMonth(records, allCenters || scope.map((c) => ({ id: c.id || c.CenterId, name: c.name || c.CenterName })), today);
+    return out;
   }
 
   async getCenters() {

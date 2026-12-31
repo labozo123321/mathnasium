@@ -146,4 +146,29 @@ function cohortSeries(records, { center = null, todayIso, months = 24 } = {}) {
   };
 }
 
-module.exports = { studentRecords, cohortSeries, monthRange, addMonths, monthLabel, quantile };
+// Joined / left for the CURRENT month, per center, in one pass over the same
+// records the series uses. The scoreboard needs net change for all seven
+// centers at once, and re-running cohortSeries per center would mean seven
+// passes for a number that costs one.
+function perCenterMonth(records, centers, todayIso) {
+  const month = (todayIso || new Date().toISOString().slice(0, 10)).slice(0, 7);
+  const today = todayIso || new Date().toISOString().slice(0, 10);
+  const out = {};
+  for (const c of centers) out[c.id] = { joined: 0, left: 0, net: 0, active: 0 };
+  const match = (r) => centers.find((c) => (r.centerId != null && Number(r.centerId) === Number(c.id))
+    || (r.centerId == null && (r.center || '').toLowerCase() === String(c.name).toLowerCase()));
+  for (const r of records) {
+    const c = match(r);
+    if (!c) continue;
+    const bucket = out[c.id];
+    if (r.active) bucket.active++;
+    if (r.first && r.first.slice(0, 7) === month) bucket.joined++;
+    if (!r.active && r.last && r.last <= today && r.last.slice(0, 7) === month) bucket.left++;
+  }
+  for (const k of Object.keys(out)) out[k].net = out[k].joined - out[k].left;
+  return out;
+}
+
+module.exports = {
+  studentRecords, cohortSeries, perCenterMonth, monthRange, addMonths, monthLabel, quantile,
+};

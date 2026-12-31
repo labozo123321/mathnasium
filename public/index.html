@@ -3,56 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mathnasium Live</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23EF3E33'/%3E%3Ctext x='16' y='23' font-size='19' font-weight='900' font-family='system-ui' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
-<meta name="theme-color" content="#EF3E33">
+<title>Mathnasium Operations</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='2' fill='%23EF3E33'/%3E%3Ctext x='16' y='23' font-size='20' font-weight='600' font-family='system-ui' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#11161D">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Mathnasium">
+<meta name="apple-mobile-web-app-title" content="Mathnasium Ops">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="style.css">
 <script defer src="vendor/leaflet/leaflet.js"></script>
 </head>
 <body>
 <div class="app">
-<aside class="rail" aria-label="Main navigation">
-  <a class="logo" href="#home" aria-label="Mathnasium Live, back to top">
+<aside class="rail" aria-label="Sections">
+  <a class="logo" href="#today">
     <span class="brand-mark">M</span>
-    <span class="logo-text">mathnasium</span>
+    <span class="logo-text">Mathnasium<small>Operations</small></span>
   </a>
+  <div class="nav-label-group">Console</div>
   <nav class="nav">
-    <a class="nav-item active" href="#home" data-nav="home">
-      <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2z"/></svg></span>
-      <span class="nav-label">Home</span>
-    </a>
-    <a class="nav-item" href="#centers" data-nav="centers">
-      <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9M4 9v11h16V9M9 20v-6h6v6M3 9h18"/></svg></span>
-      <span class="nav-label">Centers</span>
-    </a>
-    <a class="nav-item" href="#live" data-nav="live">
-      <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></span>
-      <span class="nav-label">Live now</span>
+    <a class="nav-item active" href="#today" data-nav="today">
+      <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></span>
+      <span class="nav-label">Today</span>
     </a>
     <a class="nav-item" href="#growth" data-nav="growth">
-      <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+      <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span>
       <span class="nav-label">Growth</span>
     </a>
-    <a class="nav-item" href="#trends" data-nav="trends">
-      <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M14 7h7v7"/></svg></span>
-      <span class="nav-label">Trends</span>
-    </a>
-    <a class="nav-item" href="#roster" data-nav="roster">
-      <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M22 21c0-3-2-5-5-5.5"/></svg></span>
-      <span class="nav-label">Roster</span>
+    <a class="nav-item" href="#centers" data-nav="centers">
+      <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11M4 20h16M10 20v-6h4v6"/></svg></span>
+      <span class="nav-label">Centers</span>
     </a>
   </nav>
   <div class="rail-foot">
-    <button id="themeToggle" class="nav-item" type="button" title="Toggle light / dark theme" aria-label="Toggle theme">
+    <button id="themeToggle" class="nav-item" type="button" aria-label="Toggle light and dark theme">
       <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></span>
       <span class="nav-label">Theme</span>
     </button>
@@ -61,265 +49,184 @@
 
 <div class="page">
   <header class="topbar">
-    <div class="topbar-left">
-      <span id="modeBadge" class="badge" hidden></span>
-      <span id="lastSync" class="muted"></span>
-      <a class="ghost-btn" id="digestLink" href="/api/digest" target="_blank" rel="noopener" title="This week's numbers for every center, as one page">Weekly digest</a>
-    </div>
-    <div class="filters" role="group" aria-label="Filters">
-      <label class="filter">
-        <span>Center</span>
+    <h1 id="scopeTitle">All centers</h1>
+    <span class="sep">/</span>
+    <span id="modeBadge" class="badge" hidden></span>
+    <span class="sync" id="lastSync"></span>
+    <div class="topbar-right">
+      <input type="search" id="studentSearch" placeholder="Find a student…" aria-label="Find a student" autocomplete="off">
+      <label class="field"><span>Center</span>
         <select id="centerFilter"><option value="">All centers</option></select>
       </label>
-      <label class="filter">
-        <span>Range</span>
-        <select id="rangeFilter">
-          <option value="7">Last 7 days</option>
-          <option value="14">Last 14 days</option>
-          <option value="30" selected>Last 30 days</option>
-          <option value="90">Last 90 days</option>
-        </select>
-      </label>
+      <a class="btn btn-quiet" id="digestLink" href="/api/digest" target="_blank" rel="noopener">Weekly digest</a>
     </div>
   </header>
 
-  <div id="alertBar" class="alert-bar" hidden></div>
-  <div id="configNote" class="config-note" hidden></div>
+  <div style="padding:0 20px;max-width:1600px;width:100%;margin:0 auto">
+    <div id="alertBar" class="alert-bar" style="margin-top:16px" hidden></div>
+    <div id="configNote" class="alert warning" style="margin-top:16px" hidden></div>
+  </div>
 
   <main id="main" class="content">
-    <section id="home" aria-label="Center overview">
-      <div class="detail-head">
-        <h2 id="detailTitle"></h2>
-        <span class="muted" id="detailNote"></span>
+
+    <!-- ===== TIER 1 + TODAY ===== -->
+    <section id="today" aria-label="Today">
+      <div class="headline">
+        <p class="headline-lead" id="headlineLead"></p>
+        <div class="stats" id="statStrip"></div>
       </div>
-      <div class="kpis" id="detailKpis"></div>
-      <div class="detail-cols">
-        <figure class="card map-card">
-          <figcaption>
-            <h2 id="mapTitle">Where students come from</h2>
-            <div class="map-tools">
-              <div class="seg" role="group" aria-label="Basemap">
-                <button type="button" class="seg-btn active" data-base="streets">Streets</button>
-                <button type="button" class="seg-btn" data-base="satellite">Satellite</button>
-              </div>
-              <div class="map-toggles">
-                <label><input type="checkbox" id="tglSchools" checked> Schools</label>
-                <label><input type="checkbox" id="tglZips" checked> Neighborhoods</label>
-              </div>
-            </div>
-          </figcaption>
+    </section>
+
+    <section id="studentResults" aria-label="Student search results" hidden>
+      <div class="panel">
+        <div class="panel-head"><h3>Students</h3><span class="muted" id="searchCount"></span></div>
+        <div class="table-wrap"><table class="data-table" id="studentTable">
+          <thead><tr><th>Student</th><th>Center</th><th>Enrollment</th><th class="num">Sessions left</th><th>Last activity</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <section aria-label="Needs attention">
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Needs attention</h3>
+          <span class="muted" id="queueNote"></span>
+          <button class="btn spacer" id="queueExport" type="button">Export CSV</button>
+        </div>
+        <div class="tabs" id="queueTabs" role="tablist"></div>
+        <div class="table-wrap" id="queueWrap"></div>
+        <p class="empty" id="queueEmpty" hidden></p>
+      </div>
+    </section>
+
+    <section aria-label="Center scoreboard">
+      <div class="section-head"><h2>Center scoreboard</h2><span class="muted">click a row to filter the console to that center</span></div>
+      <div class="panel">
+        <div class="table-wrap"><table class="data-table" id="scoreTable">
+          <thead><tr>
+            <th>Center</th>
+            <th class="num">In now</th>
+            <th class="num">Visits today</th>
+            <th class="num">vs typical</th>
+            <th class="num">This week</th>
+            <th class="num">vs last week</th>
+            <th class="num">Active</th>
+            <th class="num">Net this month</th>
+            <th class="num">Expiring</th>
+            <th class="num">Monthly</th>
+            <th>Staffing</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <section aria-label="Understaffed today" id="coverageSection" hidden>
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Understaffed today</h3>
+          <span class="muted">students on the floor against instructors present; shaded where the ratio passed 6:1</span>
+        </div>
+        <div class="panel-body" id="coverageChart"></div>
+      </div>
+    </section>
+
+    <!-- ===== GROWTH ===== -->
+    <section id="growth" aria-label="Growth">
+      <div class="section-head"><h2>Growth</h2><span class="muted" id="growthScope"></span></div>
+
+      <div class="panel" style="margin-bottom:24px">
+        <div class="panel-head">
+          <h3>Students joined and left, by month</h3>
+          <div class="legend spacer">
+            <span class="legend-item" style="color:var(--mark-1)"><i class="swatch" style="background:currentColor"></i><span style="color:var(--text-2)">Joined</span></span>
+            <span class="legend-item" style="color:var(--mark-focal)"><i class="swatch" style="background:currentColor"></i><span style="color:var(--text-2)">Left</span></span>
+            <span class="legend-item" style="color:var(--text-2)"><i class="swatch line"></i><span>Net</span></span>
+          </div>
+        </div>
+        <div class="panel-head" style="border-bottom:1px solid var(--hairline)">
+          <div class="finder">
+            <input type="search" id="monthSearch" autocomplete="off" spellcheck="false"
+                   placeholder="Jump to a month — “March 2026”, “worst”…" aria-label="Find a month">
+            <div class="chips" id="finderChips"></div>
+          </div>
+        </div>
+        <div class="pin-strip" id="pinStrip" hidden></div>
+        <div class="panel-body"><div class="chart" id="flowChart"></div></div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-head"><h3>Median length of stay</h3><span class="muted" id="stayNote"></span></div>
+          <div class="panel-body"><div class="chart" id="stayChart"></div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>Daily visits</h3>
+            <label class="field spacer"><span>Range</span>
+              <select id="rangeFilter">
+                <option value="30" selected>30 days</option>
+                <option value="60">60 days</option>
+                <option value="90">90 days</option>
+              </select>
+            </label>
+          </div>
+          <div class="panel-body"><div class="chart" id="trendChart"></div></div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:24px">
+        <div class="panel-head"><h3>Arrivals by weekday and hour</h3><span class="muted" id="heatNote"></span></div>
+        <div class="panel-body"><div class="chart" id="heatChart"></div></div>
+      </div>
+    </section>
+
+    <!-- ===== CENTERS ===== -->
+    <section id="centers" aria-label="Centers">
+      <div class="section-head"><h2>Catchment</h2><span class="muted">public school and centre locations only — no student addresses are ever plotted</span></div>
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-head"><h3 id="mapTitle">Where students come from</h3><span class="muted" id="mapPending"></span></div>
           <div id="map"></div>
-          <p class="muted" id="mapPending" hidden></p>
-        </figure>
-        <div class="detail-side">
-          <figure class="card queue-card">
-            <figcaption><h2>Needs attention</h2><button class="ghost-btn" id="queueExport" type="button" title="Download this list as a spreadsheet">CSV</button></figcaption>
-            <div class="queue-tabs" id="queueTabs" role="tablist"></div>
-            <div class="scroll-y" id="queueWrap"></div>
-            <p class="empty muted" id="queueEmpty" hidden></p>
-          </figure>
-          <figure class="card pipeline-card">
-            <figcaption><h2>Enrollment pipeline</h2><span class="muted" id="pipelineNote"></span></figcaption>
-            <div class="pipeline-stats" id="pipelineStats"></div>
-            <div class="scroll-x" id="pipelineWrap" hidden><table class="data-table pipeline-table" id="pipelineTable">
-              <thead><tr><th>Center</th><th title="opened in the last 30 days">New 30d</th><th title="all open leads">Open</th><th>Enrolled mo.</th><th>Expiring</th><th>$ / mo</th></tr></thead>
-              <tbody></tbody>
-            </table></div>
-          </figure>
-          <figure class="card" id="monthlyCard">
-            <figcaption>
-              <h2>New enrollments by month</h2>
-              <button class="ghost-btn table-toggle" data-target="monthlyTable">Table</button>
-            </figcaption>
-            <div class="chart" id="monthlyChart"></div>
-            <div class="table-view" id="monthlyTable" hidden></div>
-            <p class="muted" id="monthlyNote"></p>
-          </figure>
-          <figure class="card">
-            <figcaption><h2>Top schools</h2><span class="muted">leaderboard</span></figcaption>
-            <div class="scroll-y"><table class="data-table leaderboard" id="schoolsTable">
-              <thead><tr><th>#</th><th>School</th><th>Students</th></tr></thead>
-              <tbody></tbody>
-            </table></div>
-          </figure>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>Enrollment pipeline</h3><span class="muted" id="pipelineNote"></span></div>
+          <div class="stats" id="pipelineStats" style="grid-template-columns:repeat(2,1fr)"></div>
+          <div class="table-wrap"><table class="data-table" id="schoolsTable">
+            <thead><tr><th>Top feeder schools</th><th class="num">Students</th></tr></thead>
+            <tbody></tbody>
+          </table></div>
+          <div class="table-foot" id="schoolsFoot"></div>
         </div>
       </div>
-    </section>
-
-    <section id="centers" aria-labelledby="centersTitle">
-      <h2 id="centersTitle">Centers</h2>
-      <div class="center-grid" id="centerGrid"></div>
-    </section>
-
-    <section id="live" class="two-col" aria-label="Live now">
-      <figure class="card" id="byCenterCard">
-        <figcaption>
-          <h2>Checked in right now, by center</h2>
-          <button class="ghost-btn table-toggle" data-target="byCenterTable">Table</button>
-        </figcaption>
-        <div class="chart" id="byCenterChart"></div>
-        <div class="table-view" id="byCenterTable" hidden></div>
-      </figure>
-      <figure class="card" id="inNowCard">
-        <figcaption><h2>In the centers right now</h2></figcaption>
-        <div class="scroll-x"><table class="data-table" id="inNowTable">
-          <thead><tr><th>Student</th><th>Center</th><th>Arrived</th><th>Time in session</th></tr></thead>
-          <tbody></tbody>
-        </table></div>
-        <p class="empty muted" id="inNowEmpty" hidden>Nobody is checked in right now.</p>
-      </figure>
-      <figure class="card span-2" id="coverageCard">
-        <figcaption>
-          <h2>Staffing coverage today</h2>
-          <div class="legend" aria-label="Legend">
-            <span class="legend-item"><i class="swatch area"></i>Students on the floor</span>
-            <span class="legend-item"><i class="swatch line"></i>Instructors</span>
-            <span class="legend-item"><i class="swatch band"></i>Understaffed (over 6:1 or nobody)</span>
-          </div>
-        </figcaption>
-        <div class="coverage-grid" id="coverageChart"></div>
-        <p class="empty muted" id="coverageEmpty" hidden>No check-ins yet today.</p>
-      </figure>
-      <figure class="card span-2" id="staffCard">
-        <figcaption><h2>Instructor hours · last 7 days</h2><span class="muted" id="staffNote"></span></figcaption>
-        <div class="scroll-x"><table class="data-table" id="staffTable">
-          <thead><tr><th>Instructor</th><th>Center</th><th>Hours</th><th>Days</th><th>Today</th></tr></thead>
-          <tbody></tbody>
-        </table></div>
-        <p class="empty muted" id="staffEmpty" hidden>No instructor check-ins recorded yet. Hours build up while the app runs.</p>
-      </figure>
-    </section>
-
-    <section id="growth" aria-label="Growth and retention">
-      <h2 id="growthTitle">Growth &amp; retention</h2>
-
-      <div class="month-finder">
-        <div class="finder-input">
-          <span class="finder-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-          </span>
-          <input id="monthSearch" type="search" autocomplete="off" spellcheck="false"
-                 placeholder="Type a month — “March 2026”, “best”, “worst”, “biggest drop”…"
-                 aria-label="Find a month to pin on the charts" aria-describedby="finderHelp">
-          <button type="button" class="finder-clear" id="finderClear" hidden aria-label="Clear the pinned month">✕</button>
-        </div>
-        <div class="finder-chips" id="finderChips"></div>
-        <p class="muted" id="finderHelp">Pin a month to mark it on every chart below. Click any bar to pin it, then use ← and → to step through months.</p>
-      </div>
-
-      <div class="pin-card" id="pinCard" hidden></div>
-
-      <div class="growth-grid">
-        <figure class="card span-2" id="flowCard">
-          <figcaption>
-            <h2>Students joined and left, by month</h2>
-            <div class="map-tools">
-              <div class="legend">
-                <span class="legend-item"><i class="swatch joined"></i>Joined</span>
-                <span class="legend-item"><i class="swatch leftc"></i>Left</span>
-                <span class="legend-item"><i class="swatch netline"></i>Net change</span>
-              </div>
-              <button class="ghost-btn table-toggle" data-target="flowTable">Table</button>
-            </div>
-          </figcaption>
-          <div class="chart" id="flowChart"></div>
-          <div class="table-view" id="flowTable" hidden></div>
-        </figure>
-
-        <figure class="card" id="rosterCard">
-          <figcaption>
-            <h2>Active students over time</h2>
-            <span class="muted" id="rosterNote"></span>
-          </figcaption>
-          <div class="chart" id="rosterChart"></div>
-        </figure>
-
-        <figure class="card" id="stayCard">
-          <figcaption>
-            <h2>Length of stay, by month left</h2>
-            <div class="legend">
-              <span class="legend-item"><i class="swatch stayline"></i>Median</span>
-              <span class="legend-item"><i class="swatch stayband"></i>Middle half</span>
-            </div>
-          </figcaption>
-          <div class="chart" id="stayChart"></div>
-          <p class="muted" id="stayNote"></p>
-        </figure>
-      </div>
-      <p class="empty muted" id="growthEmpty" hidden></p>
-    </section>
-
-    <section id="trends" class="two-col" aria-label="Trends">
-      <figure class="card" id="trendCard">
-        <figcaption>
-          <h2>Daily visits</h2>
-          <button class="ghost-btn table-toggle" data-target="trendTable">Table</button>
-        </figcaption>
-        <div class="chart tall" id="trendChart"></div>
-        <div class="table-view" id="trendTable" hidden></div>
-      </figure>
-      <figure class="card" id="hoursCard">
-        <figcaption>
-          <h2>Busiest hours</h2>
-          <button class="ghost-btn table-toggle" data-target="hoursTable">Table</button>
-        </figcaption>
-        <div class="chart tall" id="hoursChart"></div>
-        <div class="table-view" id="hoursTable" hidden></div>
-      </figure>
-      <figure class="card span-2" id="heatCard">
-        <figcaption>
-          <h2>Busiest hours by weekday</h2>
-          <div class="map-tools">
-            <span class="muted" id="heatNote"></span>
-            <button class="ghost-btn table-toggle" data-target="heatTable">Table</button>
-          </div>
-        </figcaption>
-        <div class="chart" id="heatChart"></div>
-        <div class="table-view" id="heatTable" hidden></div>
-      </figure>
-    </section>
-
-    <section id="roster" aria-labelledby="rosterTitle">
-      <figure class="card">
-        <figcaption class="roster-head">
-          <h2 id="rosterTitle">Roster</h2>
-          <input type="search" id="rosterSearch" placeholder="Search students…" aria-label="Search students">
-        </figcaption>
-        <div class="scroll-x"><table class="data-table" id="rosterTable">
-          <thead><tr><th>Student</th><th>Center</th><th>Enrollment</th><th>Sessions left</th><th>Last activity</th></tr></thead>
-          <tbody></tbody>
-        </table></div>
-        <p class="muted" id="rosterCount"></p>
-      </figure>
     </section>
   </main>
 
-  <footer class="foot muted">
-    Data from Mathnasium Radius · refreshes automatically · history builds up while the app is running
+  <footer class="foot">
+    Mathnasium Radius · figures refresh automatically · daily history accumulates while the console is running
   </footer>
 </div>
 </div>
 
 <div id="lock" class="lock" hidden>
   <form id="lockForm" class="lock-card">
-    <span class="brand-mark big" aria-hidden="true">M</span>
-    <h2>Welcome back!</h2>
-    <p class="muted" id="lockMsg">Enter the dashboard password to continue.</p>
-    <input type="password" id="lockPass" placeholder="Password" autocomplete="current-password" aria-label="Dashboard password">
-    <button type="submit" class="btn btn-primary">Unlock</button>
+    <span class="brand-mark" aria-hidden="true">M</span>
+    <h2>Mathnasium Operations</h2>
+    <p id="lockMsg">Enter the console password to continue.</p>
+    <input type="password" id="lockPass" placeholder="Password" autocomplete="current-password" aria-label="Console password">
+    <button type="submit" class="btn btn-primary">Sign in</button>
   </form>
 </div>
 
 <div id="setup" class="lock" hidden>
   <form id="setupForm" class="lock-card">
-    <span class="brand-mark big" aria-hidden="true">M</span>
-    <h2>Connect your Radius account</h2>
-    <p class="muted">You're seeing demo data. Enter the same username and password you use at radius.mathnasium.com and your real centers will appear. It's saved only in this browser.</p>
+    <h2>Connect Radius</h2>
+    <p>You are viewing demonstration data. Enter the username and password you use at radius.mathnasium.com to load your real centers. It is stored encrypted in this browser only.</p>
     <input id="setupUser" placeholder="Radius username" autocomplete="username" aria-label="Radius username">
     <input type="password" id="setupPass" placeholder="Radius password" autocomplete="current-password" aria-label="Radius password">
     <p class="err-msg" id="setupErr" hidden></p>
     <button type="submit" class="btn btn-primary" id="setupGo">Connect</button>
-    <button type="button" class="btn btn-secondary" id="setupSkip">Not now — keep demo data</button>
+    <button type="button" class="btn" id="setupSkip">Continue with demo data</button>
   </form>
 </div>
 
