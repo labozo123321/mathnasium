@@ -52,7 +52,7 @@ centers**; use the top filter to focus one center):
   Monday morning.
 - **CSV export** of any Needs attention list, and **add to home screen** on
   a phone so it opens like an app.
-- **A map of where students come from** - Duolingo-style "path nodes": a red
+- **A map of where students come from** - a red
   **M** node for each center (its storefront when OpenStreetMap knows it,
   otherwise its town, drawn dashed), blue school nodes with the student count
   printed inside (three sizes; the top 3 wear medal rings), and flat yellow
@@ -63,10 +63,34 @@ centers**; use the top filter to focus one center):
   search lands far from the center's students are left off the map (they
   stay in the leaderboard).
 
-Everything auto-refreshes. The UI follows Duolingo's design language (chunky
-rounded cards, pressable buttons, bold rounded type, a left icon rail that
-becomes a bottom tab bar on phones) in Mathnasium red; light and dark theme
-included.
+Everything auto-refreshes.
+
+## The console
+
+The interface is built as an instrument of record rather than a consumer app:
+flat surfaces, hairline rules, two type weights, and tabular figures wherever
+a number appears, so columns line up and the eye can scan them. Colour is a
+signal and not a surface - the layout is carried by greys, and Mathnasium red
+is spent only on the wordmark, the active section marker, and a value that has
+crossed a threshold. Every colour was checked for contrast against the surface
+it sits on, and the status set for red-green colour blindness; because amber
+cannot be told from red at any usable lightness, every status also carries a
+word rather than relying on hue.
+
+There are three sections, not five:
+
+- **Today** - a headline band stating in one sentence whether the roster grew
+  or shrank, five figures (active students, joined/left this month, visits
+  today against a typical same weekday, monthly recurring revenue, and the
+  dollars expiring within 30 days), the needs-attention queue, and a center
+  scoreboard sorted worst week-over-week first, so the center in trouble is
+  the top row. Click any row to scope the whole console to that center.
+- **Growth** - joined against left each month with the net line over it, the
+  median length of stay, daily visits, and arrivals by weekday and hour.
+- **Centers** - catchment map and the enrollment pipeline.
+
+Student lookup is a search box in the top bar rather than a section of its
+own. Light and dark themes are both included.
 
 ## Quick start
 

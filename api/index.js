@@ -194,7 +194,7 @@ module.exports = async (req, res) => {
       if (id && !center) return json(res, 404, { error: 'unknown center' });
       const months = Math.min(Number(url.searchParams.get('months')) || 24, 60);
       const tz = center ? center.tz : (service.centers[0] && service.centers[0].tz) || 'America/New_York';
-      return json(res, 200, await service.detailProvider.cohorts(center, todayInTz(tz), months));
+      return json(res, 200, await service.detailProvider.cohorts(center, todayInTz(tz), months, service.centers));
     }
     if (path === '/api/staff-hours') {
       await service.refresh();

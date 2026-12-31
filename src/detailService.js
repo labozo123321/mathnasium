@@ -6,7 +6,7 @@
 const { computeCenterDetail, placesForCenter } = require('./centerDetail');
 const { todayInTz, normalizeDateString } = require('./dayStats');
 const { geocodePlaces, geocodeCenters, kmBetween } = require('./geocode');
-const { studentRecords, cohortSeries } = require('./cohorts');
+const { studentRecords, cohortSeries, perCenterMonth } = require('./cohorts');
 
 const SCHOOL_REPORT_TTL = 10 * 60 * 1000; // heavy call - cache 10 min
 const HISTORY_TTL = 6 * 60 * 60 * 1000;   // ~30s to fetch, and it only moves daily
@@ -318,12 +318,16 @@ class CenterDetailProvider {
 
   // Monthly joined / left / roster / length-of-stay series for one center
   // (or all of them). Aggregates only - no student row leaves this method.
-  async cohorts(center, todayIso, months = 24) {
-    if (this.client.isMock) return this.client.mockCohorts(center, todayIso, months);
+  async cohorts(center, todayIso, months = 24, allCenters = null) {
+    if (this.client.isMock) return this.client.mockCohorts(center, todayIso, months, allCenters);
     const [history, current] = await Promise.all([this.getEnrollmentHistory(), this.getEnrollments()]);
     if (!history.length) return { months: [], scope: center ? center.name : 'All centers', totals: null, unavailable: true };
     const currentIds = new Set(current.map((r) => Number(r.StudentId)).filter(Number.isFinite));
-    return cohortSeries(studentRecords(history, currentIds), { center, todayIso, months });
+    const records = studentRecords(history, currentIds);
+    const out = cohortSeries(records, { center, todayIso, months });
+    // every center's net change this month, for the scoreboard
+    out.byCenter = perCenterMonth(records, allCenters || (center ? [center] : []), todayIso);
+    return out;
   }
 
   // Holds are optional enrichment: if the report fails we still render the

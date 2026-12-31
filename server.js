@@ -104,7 +104,7 @@ app.get('/api/cohorts', async (req, res) => {
     if (req.query.center && !center) return res.status(404).json({ error: 'unknown center' });
     const months = Math.min(Number(req.query.months) || 24, 60);
     const tz = center ? center.tz : (centers[0] && centers[0].tz) || 'America/New_York';
-    res.json(await detailProvider.cohorts(center, todayInTz(tz), months));
+    res.json(await detailProvider.cohorts(center, todayInTz(tz), months, centers));
   } catch (e) {
     res.status(502).json({ error: e.message });
   }
